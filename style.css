@@ -1,0 +1,54 @@
+:root {
+    --heading-color: rgb(218, 241, 241);
+    --heading-font: rgb(38, 139, 183);
+    --main-color:rgb(191, 219, 219);
+    --main-font: white;
+    --card-color: #ffffff;
+    --card-font: black;
+    --svg-fill: black;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.heading-container {
+    width: 100vw;
+    height: 10vh;
+    background-color: var(--heading-color);
+    box-shadow: 0 8px 8px -4px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 32px;
+}
+
+.heading {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--heading-font);
+}
+
+.buttons svg {
+    fill: var(--svg-fill);
+}
+
+.main-container {
+    width: 100vw;
+    height: 90vh;
+    background-color: var(--main-color);
+    padding: 24px;
+}
+
+.card {
+    width: 350px;
+    height: 200px;
+    background-color: var(--card-color);
+    border-radius: 10px;
+    margin: 24px;
+}
+
+/* Create custom selectors for color scheme
+Add temporary styling for the heading, main container and cards */
