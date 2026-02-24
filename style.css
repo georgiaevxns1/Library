@@ -2,29 +2,39 @@
     --heading-color: rgb(218, 241, 241);
     --heading-font: rgb(38, 139, 183);
     --main-color:rgb(206, 235, 235);
-    --main-font: white;
+    --main-font: rgb(88, 88, 105);
     --card-color: #ffffff;
-    --placeholder-color: rgba(67, 159, 159, 0.3);
+    --placeholder-color: rgba(71, 171, 171, 0.3);
     --card-font: black;
     --svg-fill: black;
     --modal-box: white;
+    --font: "Roboto", sans-serif, Arial;
+    --title-color: rgb(38, 139, 183);
+}
+/* black and white?? */
+
+@font-face {
+    font-family: "Roboto";
+    src: url(./Roboto/Roboto-VariableFont_wdth\,wght.ttf) format("opentype");
 }
 .dark-mode {
-    --heading-color: rgb(82, 97, 97);
-    --heading-font: rgb(183, 91, 38);
-    --main-color:rgb(181, 75, 36);
+    --heading-color: rgb(24, 23, 29);
+    --heading-font: rgb(174, 28, 94);
+    --main-color:rgb(24, 23, 29);
     --main-font: rgb(145, 133, 133);
-    --card-color: #ffffff;
-    --placeholder-color: rgba(67, 159, 159, 0.3);
+    --card-color: rgba(43, 41, 52, 0.3);
+    --placeholder-color: rgba(43, 41, 52, 0.3);
     --card-font: rgb(248, 244, 244);
     --svg-fill: rgb(248, 244, 244);
     --modal-box: white;
+    --title-color: rgb(222, 30, 94);
 }
 
-div, body {
+div, body, button {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: var(--font);
 }
 
 .heading-container {
@@ -33,8 +43,8 @@ div, body {
     background-color: var(--heading-color);
     box-shadow: 0 8px 8px -4px rgba(0, 0, 0, 0.3);
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     padding: 0px 32px;
 }
 
@@ -43,10 +53,18 @@ div, body {
     font-weight: 500;
     color: var(--heading-font);
 }
+.buttons {
+    display: flex;
+    align-items: center;
+}
 
 .buttons svg {
-    fill: var(--svg-fill);
+    fill: var(--heading-font);
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
 }
+
 
 .main-container {
     width: 100vw;
@@ -56,16 +74,23 @@ div, body {
     padding: 44px 78px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 400px));
-    justify-content: center; 
-    gap: 24px;
+    justify-content: start; 
+    gap: 32px;
 }
 .placeholder {
     min-width: 250px;
     height: 200px;
     background-color: var(--placeholder-color);
     border-radius: 10px;
-    border: 2px dashed blue;
-    padding: 16px;
+    border: 2px dashed var(--title-color);
+    padding: 16px 24px;
+    color: var(--title-color);
+    font-weight: 500;
+}
+.placeholder div {
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 400;
 }
 
 .card {
@@ -73,7 +98,24 @@ div, body {
     height: 200px;
     background-color: var(--card-color);
     border-radius: 10px;
-    padding: 16px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--title-color);
+    color: var(--main-font);
+}
+
+.card > * {
+    margin-bottom: 10px;
+}
+
+.title {
+    font-size: 18px;
+    color: var(--title-color);
+}
+
+
+.card button {
+    margin-top: 6px;
+    margin-right: 10px;
 }
 
 dialog {
@@ -82,7 +124,17 @@ dialog {
     box-sizing: border-box;
 }
 
+.night-mode {
+    background-color: var(--heading-color);
+    border: none;
+    margin-right: 22px;
+}
 
-/* Create grid for cards
-Style Placeholder card
-Add darkmode class */
+.clear, .read-button, #open-form {
+    padding: 8px;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--title-color);
+    color: white;
+}
+
