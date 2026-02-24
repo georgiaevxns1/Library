@@ -1,14 +1,27 @@
 :root {
     --heading-color: rgb(218, 241, 241);
     --heading-font: rgb(38, 139, 183);
-    --main-color:rgb(191, 219, 219);
+    --main-color:rgb(206, 235, 235);
     --main-font: white;
     --card-color: #ffffff;
+    --placeholder-color: rgba(67, 159, 159, 0.3);
     --card-font: black;
     --svg-fill: black;
+    --modal-box: white;
+}
+.dark-mode {
+    --heading-color: rgb(82, 97, 97);
+    --heading-font: rgb(183, 91, 38);
+    --main-color:rgb(181, 75, 36);
+    --main-font: rgb(145, 133, 133);
+    --card-color: #ffffff;
+    --placeholder-color: rgba(67, 159, 159, 0.3);
+    --card-font: rgb(248, 244, 244);
+    --svg-fill: rgb(248, 244, 244);
+    --modal-box: white;
 }
 
-* {
+div, body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -38,17 +51,38 @@
 .main-container {
     width: 100vw;
     height: 90vh;
+    overflow: scroll;
     background-color: var(--main-color);
-    padding: 24px;
+    padding: 44px 78px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 400px));
+    justify-content: center; 
+    gap: 24px;
+}
+.placeholder {
+    min-width: 250px;
+    height: 200px;
+    background-color: var(--placeholder-color);
+    border-radius: 10px;
+    border: 2px dashed blue;
+    padding: 16px;
 }
 
 .card {
-    width: 350px;
+    min-width: 250px;
     height: 200px;
     background-color: var(--card-color);
     border-radius: 10px;
-    margin: 24px;
+    padding: 16px;
 }
 
-/* Create custom selectors for color scheme
-Add temporary styling for the heading, main container and cards */
+dialog {
+    width: 300px;
+    height: 400px;
+    box-sizing: border-box;
+}
+
+
+/* Create grid for cards
+Style Placeholder card
+Add darkmode class */
