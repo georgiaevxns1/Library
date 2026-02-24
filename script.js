@@ -23,20 +23,22 @@ function addBookToLibrary(title, author, pages, read) {
     myLibrary.push(newBook);
 }
 
-addBookToLibrary("book1", "John Smith", "400", true);
-addBookToLibrary("book2", "Jane Smith", "100", false); 
-console.log(myLibrary);
-/* need to delete this and put in temp div */
-const mainContatiner = document.querySelector(".main-container");
+
+
+const mainContainer = document.querySelector(".main-container");
+const placeholder = document.querySelector(".placeholder");
 
 function displayBook() {
-    mainContatiner.textContent = "";
+    mainContainer.textContent = "";
+    if (myLibrary.length < 1) {
+        mainContainer.appendChild(placeholder);
+        };
     
     for (let i = 0; i < myLibrary.length; i++) {
         const card = document.createElement("div");
         card.classList.add("card");
         card.setAttribute("id", myLibrary[i].id);
-        mainContatiner.appendChild(card);
+        mainContainer.appendChild(card);
         card.textContent = 
         myLibrary[i].title 
         + " by " + myLibrary[i].author 
@@ -56,14 +58,14 @@ function displayBook() {
         card.appendChild(clear);
 
         const readButton = document.createElement("button");
-        readButton.textContent = this.read ? "Mark as unread" : "Mark as Read";
+        readButton.textContent = myLibrary[i].read ? "Mark as unread" : "Mark as Read";
         readButton.addEventListener("click", () => {
             myLibrary[i].toggleRead();
         });
         card.appendChild(readButton);
+
     }
 }
-displayBook();
 
 const modal = document.querySelector("dialog");
 const openModalButton = document.querySelector("#open-form");
@@ -91,9 +93,33 @@ form.addEventListener("submit", (event) => {
     form.reset();
 });
 
+const darkMode = document.querySelector(".night-mode");
+darkMode.addEventListener("click", () => {
+    if (document.body.classList.contains("dark-mode") === true) {
+        document.body.classList.remove("dark-mode");
+    } else {
+        document.body.classList.add("dark-mode");
+    }
+});
+
+
 /* 
 Create Modal variables 
 Create Event Listeners for Modal Buttons
 Add a clear button for cards
 Add a button to change read status
+Add Dark Mode button
 */
+
+/* testing */
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+addBookToLibrary("book1", "John Smith", "400", true);
+displayBook();
