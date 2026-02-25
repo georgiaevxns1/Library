@@ -23,8 +23,6 @@ function addBookToLibrary(title, author, pages, read) {
     myLibrary.push(newBook);
 }
 
-
-
 const mainContainer = document.querySelector(".main-container");
 const placeholder = document.querySelector(".placeholder");
 
@@ -66,7 +64,6 @@ function displayBook() {
             readDiv.textContent = " Not read";
         }
 
-        
         const clear = document.createElement("button");
         clear.textContent = "Clear";
         clear.classList.add("clear");
